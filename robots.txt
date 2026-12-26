@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://66g4h9cnvj-beep.github.io/-na-ruki/sitemap.xml
