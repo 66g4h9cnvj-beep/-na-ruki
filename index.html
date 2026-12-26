@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<meta name="description" content="Бесплатные калькуляторы зарплаты, аванса, рабочего времени, смен и переработок.">
+<title>НА РУКИ — калькуляторы зарплаты</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233b;--muted:#758198;--blue:#356cf5;--line:#e7ebf2;--nav:#10182b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--nav);color:white;padding:25px 18px 30px}
+.wrap{max-width:850px;margin:auto}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px}
+.brand span{color:#70a0ff}
+header p{color:#b9c5dc;font-size:14px;margin:9px 0 0}
+main{max-width:850px;margin:22px auto;padding:0 14px}
+.intro{margin:0 0 18px}
+.intro h1{font-size:23px;margin:0 0 7px}
+.intro p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 13px}
+.tab{border:1px solid var(--line);background:white;color:#65718a;padding:11px 14px;border-radius:12px;white-space:nowrap;font-weight:700;font-size:13px}
+.tab.active{background:var(--blue);border-color:var(--blue);color:white}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px #1c31500a}
+.panel.active{display:block}
+h2{font-size:19px;margin:0 0 6px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 20px;line-height:1.5}
+.field{margin:15px 0}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+input,select{width:100%;height:48px;border:1px solid #dfe5ef;border-radius:11px;padding:0 13px;font-size:16px;color:var(--ink);background:white;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:#edf3ff;border-radius:14px;padding:17px;margin-top:20px}
+.result small{display:block;color:#60749d;font-size:12px;font-weight:700}
+.amount{font-size:30px;font-weight:900;color:#2056d9;margin-top:5px;overflow-wrap:anywhere}
+.detail{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #dce6fa;font-size:13px}
+.detail:last-child{border:0}
+.detail span:last-child{font-weight:750;text-align:right}
+button.calc{width:100%;height:48px;border:0;border-radius:11px;background:var(--blue);color:white;font-size:15px;font-weight:800;margin-top:8px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
+footer{text-align:center;color:#8a94a7;font-size:12px;padding:25px 15px 35px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.panel{padding:16px}.amount{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="brand">НА <span>РУКИ</span></div>
+<p>Понятные расчёты зарплаты и рабочего времени</p>
+</div>
+</header>
+
+<main>
+<div class="intro">
+<h1>Сколько ты заработаешь?</h1>
+<p>Выбери калькулятор, введи свои данные и получи результат за несколько секунд.</p>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('salary',this)">Зарплата</button>
+<button class="tab" onclick="showTab('advance',this)">Аванс</button>
+<button class="tab" onclick="showTab('hour',this)">Мой час</button>
+<button class="tab" onclick="showTab('shifts',this)">Смены</button>
+<button class="tab" onclick="showTab('overtime',this)">Переработка</button>
+</div>
+
+<section class="panel active" id="salary">
+<h2>Калькулятор зарплаты</h2>
+<p class="sub">Узнай, сколько останется после удержания налога.</p>
+<div class="field"><label>Зарплата до вычета налога, ₽</label><input id="gross" type="number" value="80000" min="0"></div>
+<div class="field"><label>Ставка налога, %</label><input id="tax" type="number" value="13" min="0" max="100" step="0.1"></div>
+<button class="calc" onclick="salaryCalc()">Рассчитать зарплату</button>
+<div class="result"><small>ПРИМЕРНО НА РУКИ</small><div class="amount" id="salaryResult">69 600 ₽</div><div class="detail"><span>До налога</span><span id="salaryGross">80 000 ₽</span></div><div class="detail"><span>Удержание</span><span id="salaryTax">10 400 ₽</span></div></div>
+<p class="note">Упрощённый расчёт. Реальный НДФЛ в России может зависеть от размера годового дохода, вычетов и других обстоятельств.</p>
+</section>
+
+<section class="panel" id="advance">
+<h2>Калькулятор аванса</h2>
+<p class="sub">Рассчитай ориентировочный размер аванса.</p>
+<div class="field"><label>Зарплата на руки за месяц, ₽</label><input id="advanceSalary" type="number" value="69600" min="0"></div>
+<div class="field"><label>Доля аванса, %</label><input id="advancePercent" type="number" value="40" min="0" max="100"></div>
+<button class="calc" onclick="advanceCalc()">Рассчитать аванс</button>
+<div class="result"><small>ПРИМЕРНЫЙ АВАНС</small><div class="amount" id="advanceResult">27 840 ₽</div><div class="detail"><span>Остаток зарплаты</span><span id="advanceRest">41 760 ₽</span></div></div>
+<p class="note">Фактический аванс зависит от отработанного времени и правил расчёта работодателя.</p>
+</section>
+
+<section class="panel" id="hour">
+<h2>Сколько стоит мой час?</h2>
+<p class="sub">Узнай стоимость одного рабочего часа.</p>
+<div class="field"><label>Зарплата на руки за месяц, ₽</label><input id="hourSalary" type="number" value="69600" min="0"></div>
+<div class="field"><label>Рабочих часов за месяц</label><input id="hoursMonth" type="number" value="160" min="1"></div>
+<button class="calc" onclick="hourCalc()">Рассчитать стоимость часа</button>
+<div class="result"><small>СТОИМОСТЬ ОДНОГО ЧАСА</small><div class="amount" id="hourResult">435 ₽</div></div>
+</section>
+
+<section class="panel" id="shifts">
+<h2>Калькулятор смен</h2>
+<p class="sub">Посчитай заработок за нужное количество смен.</p>
+<div class="grid">
+<div class="field"><label>Оплата за смену, ₽</label><input id="shiftPay" type="number" value="4000" min="0"></div>
+<div class="field"><label>Количество смен</label><input id="shiftCount" type="number" value="15" min="0"></div>
+</div>
+<button class="calc" onclick="shiftCalc()">Рассчитать заработок</button>
+<div class="result"><small>ЗАРАБОТОК ЗА СМЕНЫ</small><div class="amount" id="shiftResult">60 000 ₽</div></div>
+</section>
+
+<section class="panel" id="overtime">
+<h2>Калькулятор переработки</h2>
+<p class="sub">Узнай ориентировочную оплату дополнительных часов.</p>
+<div class="grid">
+<div class="field"><label>Стоимость часа, ₽</label><input id="overHour" type="number" value="435" min="0"></div>
+<div class="field"><label>Дополнительные часы</label><input id="overCount" type="number" value="5" min="0"></div>
+</div>
+<div class="field"><label>Коэффициент оплаты</label><select id="overRate"><option value="1.5">1,5 — первые часы</option><option value="2">2 — последующие часы</option><option value="1">1 — обычная ставка</option></select></div>
+<button class="calc" onclick="overtimeCalc()">Рассчитать переработку</button>
+<div class="result"><small>ОПЛАТА ЗА ПЕРЕРАБОТКУ</small><div class="amount" id="overResult">3 262,50 ₽</div></div>
+<p class="note">Упрощённая оценка. Фактический расчёт переработки зависит от законодательства, учётного периода и условий оплаты труда.</p>
+</section>
+
+</main>
+<footer>НА РУКИ · Бесплатные калькуляторы<br>Расчёты носят информационный характер.</footer>
+
+<script>
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const money=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+function showTab(id,btn){
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+}
+function salaryCalc(){
+let g=num('gross'),t=Math.min(100,num('tax')),tax=g*t/100;
+document.getElementById('salaryResult').textContent=money(g-tax);
+document.getElementById('salaryGross').textContent=money(g);
+document.getElementById('salaryTax').textContent=money(tax);
+}
+function advanceCalc(){
+let s=num('advanceSalary'),p=Math.min(100,num('advancePercent')),a=s*p/100;
+document.getElementById('advanceResult').textContent=money(a);
+document.getElementById('advanceRest').textContent=money(s-a);
+}
+function hourCalc(){
+let s=num('hourSalary'),h=num('hoursMonth');
+document.getElementById('hourResult').textContent=h?money(s/h):'Укажи часы';
+}
+function shiftCalc(){
+document.getElementById('shiftResult').textContent=money(num('shiftPay')*num('shiftCount'));
+}
+function overtimeCalc(){
+document.getElementById('overResult').textContent=money(num('overHour')*num('overCount')*Number(document.getElementById('overRate').value));
+}
+</script>
+</body>
+</html>
