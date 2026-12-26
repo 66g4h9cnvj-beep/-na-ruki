@@ -4,174 +4,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10182b">
-<meta name="description" content="Бесплатные калькуляторы зарплаты, аванса, отпускных, больничного, смен и рабочего времени.">
-<title>НА РУКИ — калькуляторы зарплаты</title>
+<meta name="theme-color" content="#10110f">
+<meta name="description" content="НА РУКИ — бесплатные калькуляторы зарплаты, отпускных, больничного и рабочего времени.">
+<title>НА РУКИ — твои деньги под контролем</title>
 <style>
-:root{--bg:#f3f6fb;--card:#fff;--ink:#17233b;--muted:#758198;--blue:#356cf5;--line:#e7ebf2;--nav:#10182b}
+:root{
+--bg:#10110f;
+--panel:#191b18;
+--panel2:#20231f;
+--green:#c4ff4d;
+--green2:#a9e638;
+--text:#f4f5ef;
+--muted:#92978c;
+--line:#30352c;
+--danger:#ff7777;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:var(--nav);color:white;padding:25px 18px 30px}
-.wrap{max-width:900px;margin:auto}
-.brand{font-size:27px;font-weight:900;letter-spacing:1px}
-.brand span{color:#70a0ff}
-header p{color:#b9c5dc;font-size:14px;margin:9px 0 0}
-main{max-width:900px;margin:22px auto;padding:0 14px}
-.intro{margin:0 0 18px}
-.intro h1{font-size:23px;margin:0 0 7px}
-.intro p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 13px;scrollbar-width:thin}
-.tab{border:1px solid var(--line);background:white;color:#65718a;padding:11px 14px;border-radius:12px;white-space:nowrap;font-weight:700;font-size:13px;cursor:pointer}
-.tab.active{background:var(--blue);border-color:var(--blue);color:white}
-.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px #1c31500a}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+padding-bottom:35px;
+}
+button,input,select{font:inherit}
+header{
+padding:22px 18px 17px;
+border-bottom:1px solid var(--line);
+background:#141512;
+}
+.wrap{max-width:920px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+width:42px;height:42px;border-radius:14px;
+background:var(--green);color:#10110f;
+display:grid;place-items:center;font-size:23px;font-weight:1000;
+box-shadow:0 0 25px #c4ff4d25;
+}
+.brandname{font-size:21px;font-weight:950;letter-spacing:-.7px}
+.brandname span{color:var(--green)}
+.status{
+font-size:10px;color:var(--green);
+border:1px solid #536a2d;border-radius:20px;padding:7px 10px;
+letter-spacing:1px;font-weight:800;
+}
+.hero{padding:27px 0 19px}
+.eyebrow{font-size:10px;color:var(--green);font-weight:900;letter-spacing:2px}
+.hero h1{font-size:clamp(29px,7vw,43px);line-height:1.04;letter-spacing:-1.8px;margin:12px 0 9px;font-weight:950}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:13px;color:var(--muted);line-height:1.55;margin:0;max-width:470px}
+main{max-width:920px;margin:auto;padding:0 15px}
+.section-title{
+display:flex;justify-content:space-between;align-items:center;
+margin:19px 0 12px;
+}
+.section-title strong{font-size:13px;letter-spacing:.3px}
+.section-title span{font-size:10px;color:var(--muted)}
+.tabs{
+display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+margin-bottom:13px;
+}
+.tab{
+min-height:59px;border:1px solid var(--line);
+border-radius:13px;background:var(--panel);
+color:#aab0a3;padding:10px 5px;
+font-size:11px;font-weight:750;cursor:pointer;
+transition:.2s;
+}
+.tab .ico{display:block;font-size:17px;margin-bottom:5px}
+.tab.active{
+background:#c4ff4d;color:#10110f;border-color:#c4ff4d;
+box-shadow:0 4px 20px #c4ff4d17;
+}
+.panel{
+display:none;background:var(--panel);
+border:1px solid var(--line);border-radius:19px;
+padding:19px;margin-bottom:14px;
+animation:appear .2s ease;
+}
 .panel.active{display:block}
-h2{font-size:19px;margin:0 0 6px}
-.sub{font-size:13px;color:var(--muted);margin:0 0 20px;line-height:1.5}
-.field{margin:15px 0}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-input,select{width:100%;height:48px;border:1px solid #dfe5ef;border-radius:11px;padding:0 13px;font-size:16px;color:var(--ink);background:white;outline:none}
-input:focus,select:focus{border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.result{background:#edf3ff;border-radius:14px;padding:17px;margin-top:20px}
-.result small{display:block;color:#60749d;font-size:12px;font-weight:700}
-.amount{font-size:30px;font-weight:900;color:#2056d9;margin-top:5px;overflow-wrap:anywhere}
-.detail{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #dce6fa;font-size:13px}
-.detail:last-child{border:0}
-button.calc{width:100%;height:48px;border:0;border-radius:11px;background:var(--blue);color:white;font-size:15px;font-weight:800;margin-top:8px;cursor:pointer}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
-footer{text-align:center;color:#8a94a7;font-size:12px;padding:25px 15px 35px}
-@media(max-width:500px){.grid{grid-template-columns:1fr}.panel{padding:16px}.amount{font-size:27px}}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.panel h2{font-size:20px;letter-spacing:-.5px;margin:0 0 7px}
+.sub{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 19px}
+.field{margin:14px 0}
+label{display:block;font-size:11px;color:#c0c5b8;font-weight:750;margin-bottom:8px}
+input,select{
+width:100%;height:49px;border:1px solid #353a32;
+border-radius:11px;padding:0 13px;
+background:#11130f;color:var(--text);outline:none;font-size:16px;
+}
+input:focus,select:focus{border-color:var(--green)}
+input::-webkit-inner-spin-button{-webkit-appearance:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.calc{
+width:100%;height:51px;border:0;border-radius:12px;
+background:var(--green);color:#10110f;
+font-size:13px;font-weight:950;cursor:pointer;
+margin-top:8px;transition:.15s;
+}
+.calc:active{transform:scale(.98);background:var(--green2)}
+.result{
+background:#11140e;border:1px solid #35412a;
+border-radius:15px;padding:17px;margin-top:18px;
+}
+.result small{
+font-size:9px;letter-spacing:1.5px;color:#a6c875;font-weight:900;
+}
+.amount{
+font-size:clamp(27px,7vw,36px);font-weight:950;
+letter-spacing:-1px;color:var(--green);
+margin:7px 0 13px;overflow-wrap:anywhere;
+}
+.detail{
+display:flex;justify-content:space-between;gap:12px;
+padding:10px 0;border-top:1px solid #292e24;
+font-size:11px;color:var(--muted);
+}
+.detail span:last-child{color:#f0f2e9;font-weight:750;text-align:right}
+.note{
+font-size:10px;line-height:1.6;color:#81877b;margin:14px 0 0;
+}
+footer{
+max-width:920px;margin:27px auto 0;padding:20px 15px 15px;
+border-top:1px solid var(--line);text-align:center;
+font-size:10px;line-height:1.7;color:#73796e;
+}
+.footerbrand{font-weight:950;color:#dce1d4;font-size:14px;letter-spacing:1px;margin-bottom:5px}
+.footerbrand span{color:var(--green)}
+@media(min-width:650px){
+header{padding-left:25px;padding-right:25px}
+main{padding:0 25px}
+.tabs{grid-template-columns:repeat(5,1fr)}
+.hero{padding-top:37px;padding-bottom:25px}
+.panel{padding:25px}
+}
+@media(max-width:390px){
+.tab{font-size:10px}
+.panel{padding:15px}
+.grid{gap:8px}
+}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
-<div class="brand">НА <span>РУКИ</span></div>
-<p>Понятные расчёты зарплаты и рабочего времени</p>
+<div class="top">
+<div class="brand">
+<div class="logo">₽</div>
+<div class="brandname">НА <span>РУКИ</span></div>
+</div>
+<div class="status">● БЕСПЛАТНО</div>
+</div>
+<div class="hero">
+<div class="eyebrow">ТВОИ ДЕНЬГИ. ТВОИ ПРАВИЛА.</div>
+<h1>Считай деньги.<br><span>Планируй больше.</span></h1>
+<p>Зарплата, отпускные, смены и переработки. Все нужные расчёты в одном месте.</p>
+</div>
 </div>
 </header>
 
 <main>
-<div class="intro">
-<h1>Сколько ты заработаешь?</h1>
-<p>Выбери калькулятор, введи свои данные и получи примерный результат за несколько секунд.</p>
+<div class="section-title">
+<strong>ВЫБЕРИ КАЛЬКУЛЯТОР</strong>
+<span>9 ИНСТРУМЕНТОВ</span>
 </div>
 
 <div class="tabs">
-<button class="tab active" onclick="showTab('salary',this)">Зарплата</button>
-<button class="tab" onclick="showTab('advance',this)">Аванс</button>
-<button class="tab" onclick="showTab('hour',this)">Мой час</button>
-<button class="tab" onclick="showTab('shifts',this)">Смены</button>
-<button class="tab" onclick="showTab('overtime',this)">Переработка</button>
-<button class="tab" onclick="showTab('vacation',this)">Отпускные</button>
-<button class="tab" onclick="showTab('sick',this)">Больничный</button>
-<button class="tab" onclick="showTab('partial',this)">Неполный месяц</button>
-<button class="tab" onclick="showTab('night',this)">Ночные</button>
+<button class="tab active" onclick="showTab('salary',this)"><span class="ico">₽</span>Зарплата</button>
+<button class="tab" onclick="showTab('advance',this)"><span class="ico">↗</span>Аванс</button>
+<button class="tab" onclick="showTab('hour',this)"><span class="ico">◷</span>Мой час</button>
+<button class="tab" onclick="showTab('shifts',this)"><span class="ico">▦</span>Смены</button>
+<button class="tab" onclick="showTab('overtime',this)"><span class="ico">⚡</span>Переработка</button>
+<button class="tab" onclick="showTab('vacation',this)"><span class="ico">☀</span>Отпускные</button>
+<button class="tab" onclick="showTab('sick',this)"><span class="ico">＋</span>Больничный</button>
+<button class="tab" onclick="showTab('partial',this)"><span class="ico">◴</span>Неполный месяц</button>
+<button class="tab" onclick="showTab('night',this)"><span class="ico">☾</span>Ночные</button>
 </div>
 
 <section class="panel active" id="salary">
-<h2>Калькулятор зарплаты</h2>
-<p class="sub">Узнай, сколько останется после удержания налога.</p>
-<div class="field"><label>Зарплата до вычета налога, ₽</label><input id="gross" type="number" value="80000" min="0"></div>
+<h2>Зарплата на руки</h2>
+<p class="sub">Сколько останется после удержания налога?</p>
+<div class="field"><label>Зарплата до налога, ₽</label><input id="gross" type="number" value="80000" min="0"></div>
 <div class="field"><label>Ставка налога, %</label><input id="tax" type="number" value="13" min="0" max="100" step="0.1"></div>
-<button class="calc" onclick="salaryCalc()">Рассчитать зарплату</button>
-<div class="result"><small>ПРИМЕРНО НА РУКИ</small><div class="amount" id="salaryResult">69 600 ₽</div><div class="detail"><span>До налога</span><span id="salaryGross">80 000 ₽</span></div><div class="detail"><span>Удержание</span><span id="salaryTax">10 400 ₽</span></div></div>
-<p class="note">Упрощённый расчёт. Реальный НДФЛ может зависеть от годового дохода, вычетов и других обстоятельств.</p>
+<button class="calc" onclick="salaryCalc()">РАССЧИТАТЬ →</button>
+<div class="result"><small>ПРИМЕРНО НА РУКИ</small><div class="amount" id="salaryResult">69 600 ₽</div><div class="detail"><span>Начислено</span><span id="salaryGross">80 000 ₽</span></div><div class="detail"><span>Удержание</span><span id="salaryTax">10 400 ₽</span></div></div>
+<p class="note">Упрощённый расчёт. Реальный НДФЛ зависит от годового дохода, вычетов и других обстоятельств.</p>
 </section>
 
 <section class="panel" id="advance">
-<h2>Калькулятор аванса</h2>
-<p class="sub">Рассчитай ориентировочный размер аванса.</p>
+<h2>Калькулятор аванса</h2><p class="sub">Оцени размер первой выплаты за месяц.</p>
 <div class="field"><label>Зарплата на руки за месяц, ₽</label><input id="advanceSalary" type="number" value="69600" min="0"></div>
 <div class="field"><label>Доля аванса, %</label><input id="advancePercent" type="number" value="40" min="0" max="100"></div>
-<button class="calc" onclick="advanceCalc()">Рассчитать аванс</button>
+<button class="calc" onclick="advanceCalc()">РАССЧИТАТЬ →</button>
 <div class="result"><small>ПРИМЕРНЫЙ АВАНС</small><div class="amount" id="advanceResult">27 840 ₽</div><div class="detail"><span>Остаток зарплаты</span><span id="advanceRest">41 760 ₽</span></div></div>
-<p class="note">Фактический аванс зависит от отработанного времени и правил расчёта работодателя.</p>
+<p class="note">Фактический аванс зависит от отработанного времени и правил работодателя.</p>
 </section>
 
 <section class="panel" id="hour">
-<h2>Сколько стоит мой час?</h2>
-<p class="sub">Узнай стоимость одного рабочего часа.</p>
+<h2>Стоимость моего часа</h2><p class="sub">Узнай, сколько стоит один час твоей работы.</p>
 <div class="field"><label>Зарплата на руки за месяц, ₽</label><input id="hourSalary" type="number" value="69600" min="0"></div>
 <div class="field"><label>Рабочих часов за месяц</label><input id="hoursMonth" type="number" value="160" min="1"></div>
-<button class="calc" onclick="hourCalc()">Рассчитать стоимость часа</button>
+<button class="calc" onclick="hourCalc()">РАССЧИТАТЬ →</button>
 <div class="result"><small>СТОИМОСТЬ ОДНОГО ЧАСА</small><div class="amount" id="hourResult">435 ₽</div></div>
 </section>
 
 <section class="panel" id="shifts">
-<h2>Калькулятор смен</h2>
-<p class="sub">Посчитай заработок за нужное количество смен.</p>
-<div class="grid">
-<div class="field"><label>Оплата за смену, ₽</label><input id="shiftPay" type="number" value="4000" min="0"></div>
-<div class="field"><label>Количество смен</label><input id="shiftCount" type="number" value="15" min="0"></div>
-</div>
-<button class="calc" onclick="shiftCalc()">Рассчитать заработок</button>
+<h2>Заработок за смены</h2><p class="sub">Посчитай доход за нужное количество смен.</p>
+<div class="grid"><div class="field"><label>Оплата за смену, ₽</label><input id="shiftPay" type="number" value="4000" min="0"></div><div class="field"><label>Количество смен</label><input id="shiftCount" type="number" value="15" min="0"></div></div>
+<button class="calc" onclick="shiftCalc()">РАССЧИТАТЬ →</button>
 <div class="result"><small>ЗАРАБОТОК ЗА СМЕНЫ</small><div class="amount" id="shiftResult">60 000 ₽</div></div>
 </section>
 
 <section class="panel" id="overtime">
-<h2>Калькулятор переработки</h2>
-<p class="sub">Узнай ориентировочную оплату дополнительных часов.</p>
-<div class="grid">
-<div class="field"><label>Стоимость часа, ₽</label><input id="overHour" type="number" value="435" min="0"></div>
-<div class="field"><label>Дополнительные часы</label><input id="overCount" type="number" value="5" min="0"></div>
-</div>
+<h2>Переработка</h2><p class="sub">Посчитай оплату дополнительных рабочих часов.</p>
+<div class="grid"><div class="field"><label>Стоимость часа, ₽</label><input id="overHour" type="number" value="435" min="0"></div><div class="field"><label>Дополнительные часы</label><input id="overCount" type="number" value="5" min="0"></div></div>
 <div class="field"><label>Коэффициент оплаты</label><select id="overRate"><option value="1.5">1,5 — первые часы</option><option value="2">2 — последующие часы</option><option value="1">1 — обычная ставка</option></select></div>
-<button class="calc" onclick="overtimeCalc()">Рассчитать переработку</button>
+<button class="calc" onclick="overtimeCalc()">РАССЧИТАТЬ →</button>
 <div class="result"><small>ОПЛАТА ЗА ПЕРЕРАБОТКУ</small><div class="amount" id="overResult">3 262,50 ₽</div></div>
-<p class="note">Упрощённая оценка. Фактический расчёт зависит от законодательства, учётного периода и условий оплаты труда.</p>
+<p class="note">Упрощённая оценка. Фактический расчёт зависит от законодательства и условий оплаты труда.</p>
 </section>
 
 <section class="panel" id="vacation">
-<h2>Калькулятор отпускных</h2>
-<p class="sub">Введи средний заработок за один календарный день и количество дней отпуска.</p>
+<h2>Отпускные</h2><p class="sub">Узнай примерную сумму выплаты за отпуск.</p>
 <div class="field"><label>Средний дневной заработок, ₽</label><input id="vacDay" type="number" value="2000" min="0"></div>
 <div class="field"><label>Количество дней отпуска</label><input id="vacDays" type="number" value="14" min="0"></div>
-<button class="calc" onclick="vacationCalc()">Рассчитать отпускные</button>
-<div class="result"><small>ПРИМЕРНЫЕ ОТПУСКНЫЕ ДО НАЛОГА</small><div class="amount" id="vacResult">28 000 ₽</div></div>
-<p class="note">Для точного расчёта среднего дневного заработка учитываются выплаты и фактически отработанное время за расчётный период. Здесь нужно ввести уже рассчитанный средний дневной заработок.</p>
+<button class="calc" onclick="vacationCalc()">РАССЧИТАТЬ →</button>
+<div class="result"><small>ОТПУСКНЫЕ ДО НАЛОГА</small><div class="amount" id="vacResult">28 000 ₽</div></div>
+<p class="note">Введи уже рассчитанный средний дневной заработок. Фактическая сумма зависит от расчётного периода и учитываемых выплат.</p>
 </section>
 
 <section class="panel" id="sick">
-<h2>Калькулятор больничного</h2>
-<p class="sub">Оценка выплаты по среднему дневному заработку и проценту стажа.</p>
+<h2>Больничный</h2><p class="sub">Оцени выплату по среднему заработку и страховому стажу.</p>
 <div class="field"><label>Средний дневной заработок, ₽</label><input id="sickDay" type="number" value="1500" min="0"></div>
 <div class="field"><label>Дней больничного</label><input id="sickDays" type="number" value="7" min="0"></div>
 <div class="field"><label>Процент оплаты по стажу</label><select id="sickPercent"><option value="60">60% — стаж менее 5 лет</option><option value="80">80% — стаж от 5 до 8 лет</option><option value="100">100% — стаж 8 лет и более</option></select></div>
-<button class="calc" onclick="sickCalc()">Рассчитать больничный</button>
+<button class="calc" onclick="sickCalc()">РАССЧИТАТЬ →</button>
 <div class="result"><small>ПРИМЕРНАЯ СУММА ДО НАЛОГА</small><div class="amount" id="sickResult">6 300 ₽</div></div>
-<p class="note">Упрощённый расчёт. Реальная выплата зависит от страхового стажа, заработка за расчётные годы, минимальных и максимальных ограничений и других правил.</p>
+<p class="note">Упрощённый расчёт. Реальная выплата зависит от страхового стажа, заработка за расчётные годы и установленных ограничений.</p>
 </section>
 
 <section class="panel" id="partial">
-<h2>Зарплата за неполный месяц</h2>
-<p class="sub">Посчитай оплату, если отработал только часть рабочих дней месяца.</p>
+<h2>Неполный месяц</h2><p class="sub">Сколько начислят, если отработал не все рабочие дни?</p>
 <div class="field"><label>Оклад до налога, ₽</label><input id="partSalary" type="number" value="80000" min="0"></div>
-<div class="grid">
-<div class="field"><label>Рабочих дней в месяце</label><input id="partTotal" type="number" value="22" min="1"></div>
-<div class="field"><label>Отработано дней</label><input id="partWorked" type="number" value="15" min="0"></div>
-</div>
+<div class="grid"><div class="field"><label>Рабочих дней в месяце</label><input id="partTotal" type="number" value="22" min="1"></div><div class="field"><label>Отработано дней</label><input id="partWorked" type="number" value="15" min="0"></div></div>
 <div class="field"><label>Удержание налога, %</label><input id="partTax" type="number" value="13" min="0" max="100" step="0.1"></div>
-<button class="calc" onclick="partialCalc()">Рассчитать зарплату</button>
+<button class="calc" onclick="partialCalc()">РАССЧИТАТЬ →</button>
 <div class="result"><small>ПРИМЕРНО НА РУКИ</small><div class="amount" id="partResult">47 454,55 ₽</div><div class="detail"><span>Начислено до налога</span><span id="partGross">54 545,45 ₽</span></div></div>
-<p class="note">Расчёт пропорционален отработанным рабочим дням и не учитывает премии, доплаты, отпуск и особенности удержаний.</p>
+<p class="note">Упрощённый расчёт пропорционально рабочим дням. Премии, доплаты и другие начисления не учитываются.</p>
 </section>
 
 <section class="panel" id="night">
-<h2>Калькулятор ночных смен</h2>
-<p class="sub">Оцени доплату за часы, отработанные ночью.</p>
-<div class="grid">
-<div class="field"><label>Стоимость часа, ₽</label><input id="nightHour" type="number" value="400" min="0"></div>
-<div class="field"><label>Ночных часов</label><input id="nightCount" type="number" value="40" min="0"></div>
-</div>
+<h2>Ночные смены</h2><p class="sub">Посчитай доплату за часы, отработанные ночью.</p>
+<div class="grid"><div class="field"><label>Стоимость часа, ₽</label><input id="nightHour" type="number" value="400" min="0"></div><div class="field"><label>Ночных часов</label><input id="nightCount" type="number" value="40" min="0"></div></div>
 <div class="field"><label>Доплата за ночные часы, %</label><input id="nightPercent" type="number" value="20" min="0" max="500"></div>
-<button class="calc" onclick="nightCalc()">Рассчитать ночную доплату</button>
+<button class="calc" onclick="nightCalc()">РАССЧИТАТЬ →</button>
 <div class="result"><small>ДОПЛАТА ЗА НОЧНЫЕ ЧАСЫ</small><div class="amount" id="nightResult">3 200 ₽</div><div class="detail"><span>Оплата часов без доплаты</span><span id="nightBase">16 000 ₽</span></div><div class="detail"><span>Всего за ночные часы</span><span id="nightTotal">19 200 ₽</span></div></div>
-<p class="note">Укажи процент доплаты, установленный работодателем. Законодательные и договорные условия могут отличаться.</p>
+<p class="note">Укажи процент доплаты, установленный работодателем. Условия оплаты могут отличаться.</p>
 </section>
 </main>
 
-<footer>НА РУКИ · Бесплатные калькуляторы<br>Расчёты носят информационный характер.</footer>
+<footer>
+<div class="footerbrand">НА <span>РУКИ</span></div>
+Бесплатные калькуляторы для повседневных расчётов.<br>
+Результаты носят информационный характер.
+</footer>
 
 <script>
 const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
